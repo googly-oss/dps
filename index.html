@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DPS Pvt. Ltd. — Architecture, Engineering &amp; Construction | Assam &amp; Arunachal</title>
+<meta name="description" content="Dhanesh Pakhi Service Pvt. Ltd. (DPS) — Assam-type homes, modern RCC residences, hotels, bars and hillside resorts across Upper Assam and Arunachal Pradesh. Free engineering advice &amp; upfront estimates.">
+<meta property="og:title" content="DPS Pvt. Ltd. — Architecture &amp; Construction for Upper Assam &amp; Arunachal">
+<meta property="og:description" content="From Assam-type homes to Seismic Zone V RCC residences and hillside resorts — planned, estimated and built by one registered team.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071426'/%3E%3Cpath d='M14 16h14c10 0 17 6.5 17 16s-7 16-17 16H14z' fill='%23f8f6f2'/%3E%3Cpath d='M21 23v18h7c5.5 0 9.5-3.8 9.5-9s-4-9-9.5-9z' fill='%23071426'/%3E%3Cpath d='M35 16h8c6.5 0 10.5 4 10.5 9.5S49.5 35 43 35h-2v13h-6z' fill='%23d9822b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Bengali:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ color-scheme:light;
+ --navy:#071426;
+ --navy2:#0d213d;
+ --navy3:#16335b;
+ --gold:#d9822b;
+ --gold2:#b86514;
+ --gold-lt:#f2a654;
+ --gold-bg:#fdf6ec;
+ --stone:#f7f5f0;
+ --stone2:#efece4;
+ --paper:#ffffff;
+ --ink:#101924;
+ --mut:#546273;
+ --line:#e1ddd4;
+ --r:10px;
+ --shadow:0 22px 50px rgba(7,20,38,.10);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.1;text-wrap:balance}
+h1,h2,.serif{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:-.015em}
+h2{font-size:clamp(34px,4.6vw,54px);font-weight:700;color:var(--navy)}
+h3{font-size:20px;font-weight:700;color:var(--navy)}
+.mono{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1260px;margin:0 auto;padding:0 max(5vw,20px)}
+.band{padding:clamp(64px,8.5vw,112px) 0}
+.lead{font-size:17.5px;color:var(--mut);max-width:60ch;line-height:1.68}
+.kicker{display:inline-flex;align-items:center;gap:12px;color:var(--gold2);font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.kicker::before{content:"";width:28px;height:1.5px;background:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:#140b00;box-shadow:0 10px 24px rgba(217,130,43,.28)}.btn-gold:hover{background:var(--gold-lt)}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy3)}
+.btn-ghost{border-color:rgba(255,255,255,.38);color:#fff;background:rgba(255,255,255,.06);backdrop-filter:blur(6px)}.btn-ghost:hover{background:rgba(255,255,255,.14);border-color:#fff}
+.btn-outline{border-color:var(--navy);color:var(--navy);background:transparent}.btn-outline:hover{background:var(--navy);color:#fff}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2.5px solid var(--gold);outline-offset:3px}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* Topbar & Header */
+.top{background:var(--navy);color:#b9c8dc;font-size:13px;border-bottom:1px solid rgba(255,255,255,.08)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;min-height:40px;padding-block:6px}
+.top a{text-decoration:none;display:inline-flex;gap:7px;align-items:center;transition:color .2s}.top a:hover{color:#fff}
+.top svg.i{width:15px;height:15px;color:var(--gold-lt)}
+.top .l{display:flex;flex-wrap:wrap;gap:6px 22px}
+.top .gst{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.03em;color:#8fa5c2}
+header.hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:box-shadow .25s}
+header.hd.sh{box-shadow:0 12px 32px rgba(7,20,38,.09)}
+.hd .wrap{display:flex;align-items:center;gap:18px;min-height:76px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand svg{width:46px;height:46px;border-radius:10px;box-shadow:0 4px 12px rgba(7,20,38,.12)}
+.brand b{display:block;font-weight:800;font-size:19px;color:var(--navy);line-height:1.05;letter-spacing:-.02em}
+.brand small{display:block;font-size:11.5px;color:var(--mut);margin-top:3px;font-weight:500}
+nav.mn{display:flex;gap:2px}
+nav.mn a{text-decoration:none;font-weight:600;font-size:14.5px;padding:9px 12px;border-radius:6px;color:var(--ink);transition:color .2s,background .2s}
+nav.mn a:hover{color:var(--gold2);background:var(--stone)}
+.burger{display:none;width:46px;height:46px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;align-items:center;justify-content:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:var(--navy);position:relative;transition:.25s}
+.burger span::before,.burger span::after{content:"";position:absolute}.burger span::before{top:-6.5px}.burger span::after{top:6.5px}
+.open .burger span{background:transparent}.open .burger span::before{top:0;transform:rotate(45deg)}.open .burger span::after{top:0;transform:rotate(-45deg)}
+@media(max-width:1060px){
+ .hd .cta{display:none}.burger{display:inline-flex}
+ nav.mn{position:absolute;left:0;right:0;top:100%;flex-direction:column;background:#fff;padding:12px max(5vw,20px) 24px;border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(7,20,38,.12);display:none}
+ .open nav.mn{display:flex}nav.mn a{padding:14px 8px;border-bottom:1px solid var(--line);font-size:16px}
+}
+@media(max-width:640px){.top .gst{display:none}.brand small{display:none}}
+
+/* Hero */
+.hero{position:relative;color:#fff;background:var(--navy);overflow:hidden;isolation:isolate;min-height:clamp(650px,calc(100vh - 116px),880px);display:flex;align-items:center}
+.hero .bg{position:absolute;inset:0;z-index:-2;animation:kb 26s ease-in-out infinite alternate;transform-origin:55% 90%}
+.hero .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 85%}
+.hero .bg .ev{animation:dusk 18s ease-in-out infinite}
+@keyframes dusk{0%,28%{opacity:0}46%,78%{opacity:1}100%{opacity:0}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.06)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,rgba(7,20,38,.92) 0%,rgba(7,20,38,.76) 48%,rgba(7,20,38,.30) 100%),linear-gradient(180deg,rgba(7,20,38,.45) 0%,rgba(7,20,38,.1) 50%,rgba(7,20,38,.82) 100%)}
+.hero .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:48px;align-items:end;padding-block:clamp(54px,8vh,84px)}
+.hero .as{display:inline-flex;align-items:center;gap:10px;font-family:"Noto Sans Bengali",sans-serif;font-weight:600;color:var(--gold-lt);font-size:16px;margin-bottom:14px;padding:6px 14px;border:1px solid rgba(242,166,84,.35);border-radius:40px;background:rgba(7,20,38,.45);backdrop-filter:blur(6px)}
+.hero h1{font-size:clamp(42px,5.6vw,74px);font-weight:700;line-height:1.02;max-width:14ch;color:#fff}
+.hero h1 em{font-style:italic;color:var(--gold-lt);font-weight:600}
+.hero p.sub{font-size:18px;color:#dce5f0;max-width:52ch;margin:20px 0 30px;line-height:1.65}
+.hero .acts{display:flex;flex-wrap:wrap;gap:14px}
+.hero-badges{display:flex;flex-wrap:wrap;gap:18px;margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16);font-size:13.5px;color:#cbd7e6}
+.hero-badges span{display:inline-flex;align-items:center;gap:8px}
+.hero-badges svg.i{width:17px;height:17px;color:var(--gold-lt)}
+.now{display:block;text-decoration:none;background:rgba(7,20,38,.74);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);border-radius:12px;overflow:hidden;transition:transform .25s,border-color .25s}
+.now:hover{transform:translateY(-4px);border-color:var(--gold-lt)}
+.now .th{position:relative}
+.now img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.now .th span{position:absolute;left:12px;top:12px;background:var(--gold);color:#140b00;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:4px}
+.now .tx{padding:16px 18px 18px}
+.now b{display:block;font-size:16.5px;color:#fff}
+.now small{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#c2d0e3;font-size:13.5px;margin-top:6px}
+.now small svg.i{width:18px;height:18px;color:var(--gold-lt)}
+@media(max-width:1020px){.now{display:none}.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){.hero{min-height:auto}.hero .wrap{padding:44px max(5vw,20px) 64px}.hero .btn{flex:1 1 100%}}
+
+/* Stats Bar */
+.stats{background:var(--stone);border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{padding:30px 24px;border-left:1px solid var(--line)}.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clamp(34px,3.8vw,46px);color:var(--navy);line-height:.95}
+.stat span{display:block;color:var(--mut);font-size:14px;margin-top:8px;font-weight:500}
+@media(max-width:900px){.stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0;padding-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:520px){.stat{padding:22px 14px}}
+
+
+/* Running Site Strip */
+.mstrip{background:var(--navy);padding:18px 0;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.08)}
+.mtrack{display:flex;gap:14px;width:max-content;animation:mscroll 48s linear infinite}
+.mstrip:hover .mtrack{animation-play-state:paused}
+@keyframes mscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mcard{position:relative;flex:0 0 270px;height:164px;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.14);cursor:pointer;background:var(--navy2)}
+.mcard img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.mcard:hover img{transform:scale(1.06)}
+.mcard span{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 9px;background:linear-gradient(transparent,rgba(7,20,38,.9));color:#fff;font-size:12.5px;font-weight:600}
+@media(prefers-reduced-motion:reduce){.mtrack{animation:none;flex-wrap:wrap;width:auto;justify-content:center;padding:0 20px}}
+
+/* About */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5.5vw,76px);align-items:center}
+.fig1{position:relative;padding:0 0 26px 26px}
+.fig1::before{content:"";position:absolute;left:0;bottom:0;width:74%;height:78%;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/24px 24px;z-index:-1;border-radius:6px}
+.fig1 img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r);box-shadow:var(--shadow)}
+.fig1 .tag{position:absolute;right:-8px;bottom:6px;background:var(--navy);color:#fff;padding:16px 22px;border-radius:8px;border-left:4px solid var(--gold);box-shadow:0 16px 36px rgba(7,20,38,.24)}
+.fig1 .tag b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;color:var(--gold-lt);line-height:1}
+.fig1 .tag span{font-size:13px;color:#cbd7e6}
+.about .lead{margin:18px 0 14px}
+.ticks{list-style:none;padding:0;margin:24px 0 28px;display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}
+.ticks li{display:flex;gap:10px;font-weight:600;font-size:15px;color:var(--navy)}
+.ticks svg{color:var(--gold2);margin-top:2px;width:19px;height:19px}
+.name-note{background:var(--stone);border-left:3px solid var(--gold);padding:14px 18px;border-radius:0 8px 8px 0;color:var(--mut);font-size:14.5px}
+@media(max-width:900px){.about .wrap{grid-template-columns:1fr}.fig1 .tag{right:8px}}
+@media(max-width:560px){.ticks{grid-template-columns:1fr}}
+
+
+/* Board of Directors */
+.dirs{margin-top:48px;padding-top:36px;border-top:1px solid var(--line)}
+.dirs-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:20px}
+.dirs-hd h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;color:var(--navy)}
+.dirs-hd span{font-size:13.5px;color:var(--mut)}
+.dirs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dcard{display:flex;align-items:center;gap:16px;background:var(--stone);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.dmon{width:52px;height:52px;border-radius:10px;background:var(--navy);color:var(--gold-lt);font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:22px;display:grid;place-items:center;flex:none;border:1px solid rgba(242,166,84,.35)}
+.dcard b{display:block;font-size:17px;color:var(--navy);line-height:1.2}
+.dcard small{display:block;font-size:13px;color:var(--mut);margin-top:3px}
+@media(max-width:860px){.dirs-grid{grid-template-columns:1fr}}
+
+/* Projects & Interactive Transformations */
+.prj{background:var(--stone)}
+.prj .hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.ptabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.ptabs button{font:inherit;font-weight:700;font-size:14px;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;transition:.2s}
+.ptabs button:hover{border-color:var(--navy)}
+.ptabs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 8px 20px rgba(7,20,38,.15)}
+.spot{margin:18px 0 72px;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);background:#fff;border:1px solid var(--line)}
+.cmp{position:relative;width:100%;aspect-ratio:16/9;max-height:580px;overflow:hidden;background:var(--navy);--p:50%;user-select:none;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .bf{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp .ln{position:absolute;top:0;bottom:0;left:var(--p);width:2.5px;margin-left:-1.25px;background:#fff;pointer-events:none;box-shadow:0 0 14px rgba(0,0,0,.45)}
+.cmp .kn{position:absolute;top:50%;left:var(--p);width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.32)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp input:focus-visible~.kn{outline:3px solid var(--gold);outline-offset:3px}
+.cmp .lb{position:absolute;bottom:16px;padding:6px 13px;border-radius:6px;font-size:12.5px;font-weight:700;letter-spacing:.03em;pointer-events:none;backdrop-filter:blur(6px)}
+.cmp .l1{left:16px;background:rgba(7,20,38,.82);color:#fff}.cmp .l2{right:16px;background:var(--gold);color:#140b00}
+.sinfo{padding:clamp(24px,3.2vw,36px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px 44px;align-items:center}
+.sinfo h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:700;color:var(--navy);margin:8px 0 10px}
+.sinfo p{margin:0;color:var(--mut);font-size:15.5px}
+.specs{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.specs span{font-size:12.5px;font-weight:600;color:var(--navy);background:var(--stone);border:1px solid var(--line);padding:5px 12px;border-radius:40px}
+.sinfo .ct2{display:grid;gap:12px;justify-items:stretch}
+.tog{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--stone);border:1px solid var(--line);border-radius:8px;padding:5px}
+.tog[hidden]{display:none}
+.tog button{font:inherit;font-weight:700;font-size:14px;min-height:42px;border:0;border-radius:6px;background:transparent;color:var(--navy);cursor:pointer;transition:.2s}
+.tog button[aria-pressed=true]{background:var(--navy);color:#fff}
+.sinfo small{color:var(--mut);font-size:13px}
+@media(max-width:860px){.sinfo{grid-template-columns:1fr}}
+@media(max-width:600px){.cmp{aspect-ratio:4/3}.cmp .lb{font-size:11.5px;bottom:10px}}
+
+/* Gallery Rail (Fixed Panoramic Aspect Ratios + Lightbox Trigger) */
+.rhd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.rhd h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:32px;color:var(--navy)}
+.navb{display:flex;gap:10px}
+.navb button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;display:grid;place-items:center;transition:.2s}
+.navb button:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.navb .pv svg{transform:rotate(180deg)}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.filt button{font:inherit;font-weight:600;font-size:14px;min-height:40px;padding:0 16px;border-radius:40px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;transition:.2s}
+.filt button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px 0 14px;scrollbar-width:thin}
+.rail figure{flex:0 0 min(440px,84%);margin:0;scroll-snap-align:start;position:relative;border-radius:10px;overflow:hidden;background:var(--navy);cursor:pointer;box-shadow:0 10px 26px rgba(7,20,38,.09)}
+.rail figure.wide{flex:0 0 min(620px,90%)}
+.rail figure[hidden]{display:none}
+.rail img,.rail video{width:100%;height:310px;object-fit:cover;transition:transform .45s ease}
+.rail figure:hover img{transform:scale(1.03)}
+.rail figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 18px;background:linear-gradient(transparent,rgba(7,20,38,.92));color:#fff;pointer-events:none}
+.rail figcaption b{display:block;font-size:16.5px}
+.rail figcaption span{font-size:13.5px;color:#c9d6e8}
+.live{display:inline-flex;align-items:center;gap:7px;background:var(--gold);color:#140b00;font-weight:800;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:4px;position:absolute;top:14px;left:14px;z-index:2}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#140b00}
+.zoom-pill{position:absolute;top:14px;right:14px;z-index:2;background:rgba(7,20,38,.72);color:#fff;border:1px solid rgba(255,255,255,.22);font-size:12px;font-weight:600;padding:4px 10px;border-radius:40px;backdrop-filter:blur(6px)}
+
+/* Services */
+.svc .hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:44px}
+.svc .hdr .lead{margin:0;max-width:46ch}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;position:relative;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c8c1b4}
+.card .ic{width:50px;height:50px;border-radius:8px;background:var(--stone);color:var(--navy);border:1px solid var(--line);display:grid;place-items:center;margin-bottom:20px}
+.card h3{margin-bottom:8px;font-size:19px;color:var(--navy)}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.card.hl{background:var(--navy);border-color:var(--navy);color:#fff}
+.card.hl h3{color:#fff}.card.hl p{color:#c9d6e8}.card.hl .ic{background:var(--gold);color:#140b00;border-color:var(--gold)}
+@media(max-width:960px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid3{grid-template-columns:1fr}}
+
+/* Engineering Standards (Why DPS) */
+.why{background:var(--stone)}
+.why .wrap{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(32px,5vw,72px)}
+.why .side{position:sticky;top:106px;align-self:start}
+.why .side figure{margin:28px 0 0;background:#fff;padding:12px;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(7,20,38,.06)}
+.why .side img{width:100%;aspect-ratio:21/8;object-fit:cover;border-radius:6px}
+.why .side figcaption{font-size:13px;color:var(--mut);margin-top:10px;padding-inline:4px}
+.wl{display:grid;gap:0}
+.wi{display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;padding:24px 0;border-bottom:1px solid var(--line)}
+.wi:first-child{padding-top:0}
+.wi .ic{width:52px;height:52px;border-radius:50%;background:#fff;border:1.5px solid var(--gold);color:var(--gold2);display:grid;place-items:center}
+.wi h3{margin:2px 0 6px;color:var(--navy);font-size:18.5px}.wi p{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:900px){.why .wrap{grid-template-columns:1fr}.why .side{position:static}}
+
+/* Interactive Cost Estimator */
+.est{background:var(--navy);color:#fff;position:relative;overflow:hidden;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px}
+.est h2{color:#fff}.est .lead{color:#c2d0e3}
+.est-box{margin-top:38px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:clamp(24px,4vw,42px);backdrop-filter:blur(8px)}
+.est-ctrl{display:grid;gap:24px}
+.est-grp label.gl{display:block;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--gold-lt);margin-bottom:10px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{font:inherit;font-weight:600;font-size:14px;min-height:46px;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#dce5f0;cursor:pointer;transition:.2s}
+.seg button[aria-pressed=true]{background:var(--gold);color:#140b00;border-color:var(--gold);font-weight:700}
+.area-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.area-row b{font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;color:#fff}
+input[type=range].rng{width:100%;accent-color:var(--gold);height:6px;cursor:pointer}
+.est-out{background:#fff;color:var(--ink);border-radius:10px;padding:28px;display:grid;gap:14px;align-content:start}
+.est-out .tag5{display:inline-block;justify-self:start;background:var(--gold-bg);color:var(--gold2);border:1px solid #f0cba0;font-size:12px;font-weight:700;padding:4px 10px;border-radius:40px}
+.est-out .price{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(34px,3.8vw,44px);font-weight:700;color:var(--navy);line-height:1}
+.est-out .save{font-size:14px;color:#146c38;font-weight:700}
+.est-out ul{list-style:none;padding:12px 0 0;margin:0;border-top:1px solid var(--line);display:grid;gap:8px;font-size:14px;color:var(--mut)}
+.est-out li{display:flex;justify-content:space-between;gap:10px}
+.est-out li b{color:var(--navy)}
+@media(max-width:900px){.est-box{grid-template-columns:1fr}}
+@media(max-width:520px){.seg{grid-template-columns:1fr}}
+
+/* Process */
+.steps{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:27px;border-top:1.5px dashed var(--line)}
+.steps li{position:relative}
+.steps .dot{width:54px;height:54px;border-radius:50%;background:var(--navy);color:var(--gold-lt);display:grid;place-items:center;margin-bottom:18px;box-shadow:0 0 0 8px #fff;border:1.5px solid var(--gold)}
+.steps h3{margin-bottom:8px;font-size:17.5px}.steps p{margin:0;color:var(--mut);font-size:14.5px}
+@media(max-width:960px){.steps{grid-template-columns:1fr;gap:0}.steps::before{left:26px;right:auto;top:0;bottom:0;border-top:0;border-left:1.5px dashed var(--line)}
+ .steps li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:18px;padding-bottom:26px}.steps .dot{margin:0}.steps h3{margin-top:10px}}
+
+/* Areas, Offer & FAQ */
+.areas{background:var(--stone)}
+.areas .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.st{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;margin-top:18px}
+.st h3{color:var(--navy);margin-bottom:14px;display:flex;align-items:center;gap:10px;font-size:18px}
+.st h3 svg{color:var(--gold2)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{border:1px solid var(--line);border-radius:40px;padding:7px 16px;font-weight:600;font-size:14.5px;color:var(--navy);background:var(--stone)}
+.offer{background:var(--gold);color:#140b00;border-radius:12px;padding:clamp(28px,4vw,44px);position:relative;overflow:hidden;box-shadow:0 20px 44px rgba(217,130,43,.22)}
+.offer::after{content:"5%";position:absolute;right:-10px;bottom:-38px;font-family:"Cormorant Garamond",Georgia,serif;font-size:210px;font-weight:700;color:rgba(255,255,255,.24);line-height:1}
+.offer h2{color:#140b00;position:relative}
+.offer p{font-size:17px;margin:14px 0 26px;max-width:40ch;position:relative}
+.offer .btn{position:relative}
+@media(max-width:900px){.areas .wrap{grid-template-columns:1fr}}
+
+.faq-list{margin-top:34px;display:grid;gap:12px;max-width:860px}
+.faq-list details{background:var(--stone);border:1px solid var(--line);border-radius:10px;padding:18px 22px;transition:background .2s}
+.faq-list details[open]{background:#fff;box-shadow:0 10px 28px rgba(7,20,38,.06)}
+.faq-list summary{font-weight:700;font-size:16.5px;color:var(--navy);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq-list summary::after{content:"+";font-size:22px;font-weight:400;color:var(--gold2);line-height:1}
+.faq-list details[open] summary::after{content:"−"}
+.faq-list details p{margin:12px 0 0;color:var(--mut);font-size:15px}
+
+/* Contact */
+.ct{background:var(--stone)}
+.ct .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,64px)}
+.cl{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.cl li{display:grid;grid-template-columns:50px minmax(0,1fr);gap:16px;align-items:start;padding:18px;background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.cl .ic{width:50px;height:50px;border-radius:8px;background:var(--stone);color:var(--navy);display:grid;place-items:center}
+.cl small{display:block;color:var(--mut);font-size:13px}
+.cl a,.cl b{font-weight:700;font-size:16px;text-decoration:none;color:var(--navy);overflow-wrap:anywhere}
+.cl a:hover{color:var(--gold2)}
+form.fm{background:var(--navy);color:#fff;border-radius:12px;padding:clamp(26px,4vw,42px);display:grid;grid-template-columns:1fr 1fr;gap:16px;box-shadow:var(--shadow)}
+form.fm h3{grid-column:1/-1;font-family:"Cormorant Garamond",Georgia,serif;font-size:32px;color:#fff;margin-bottom:2px}
+form.fm p.s{grid-column:1/-1;margin:-4px 0 8px;color:#c2d0e3;font-size:15px}
+.f{display:grid;gap:6px}.f.w{grid-column:1/-1}
+.f label{font-size:13.5px;font-weight:600;color:#cbd7e6}
+.f input,.f select,.f textarea{font:inherit;font-size:15.5px;min-height:48px;padding:11px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;width:100%}
+.f select option{color:var(--ink)}
+.f textarea{min-height:105px;resize:vertical}
+.f input::placeholder,.f textarea::placeholder{color:#8da1bc}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.f input.err{border-color:#ff7b7b;background:rgba(255,100,100,.08)}
+form.fm .btn{grid-column:1/-1;margin-top:6px}
+.ok{grid-column:1/-1;display:none;background:rgba(255,255,255,.09);border-left:3px solid var(--gold);padding:12px 14px;border-radius:6px;font-size:14.5px}
+.ok a{color:var(--gold-lt);font-weight:700}
+@media(max-width:900px){.ct .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){form.fm{grid-template-columns:1fr}}
+
+/* Footer & Sticky Controls */
+footer{background:#040d1a;color:#9fb2ca;font-size:14.5px;padding:64px 0 0}
+footer .g{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:36px;padding-bottom:44px}
+footer h4{color:#fff;font-size:15px;margin:0 0 16px;text-transform:uppercase;letter-spacing:.08em}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+footer .bd{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+footer .bd svg{width:44px;height:44px;border-radius:10px}
+footer .bd b{color:#fff;font-weight:800;font-size:19px}
+footer .as{font-family:"Noto Sans Bengali",sans-serif;color:var(--gold-lt)}
+footer .bt{border-top:1px solid rgba(255,255,255,.1);padding:20px 0;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13px}
+.fab{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px rgba(0,0,0,.28);transition:transform .2s}
+.fab:hover{transform:scale(1.06)}
+.fab svg{width:28px;height:28px}
+.mbar{display:none}
+@media(max-width:900px){footer .g{grid-template-columns:1fr 1fr}footer .g>div:first-child{grid-column:1/-1}}
+@media(max-width:600px){
+ footer .g{grid-template-columns:1fr}.fab{display:none}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+ .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;font-weight:700;text-decoration:none;color:#fff;background:var(--navy)}
+ .mbar a+a{background:#1da851}body{padding-bottom:56px}
+}
+
+/* Lightbox */
+.lbx{position:fixed;inset:0;z-index:100;background:rgba(4,12,24,.94);backdrop-filter:blur(8px);display:none;place-items:center;padding:24px}
+.lbx.open{display:grid}
+.lbx-in{max-width:1120px;width:100%;display:grid;gap:14px;justify-items:center}
+.lbx-media{max-height:78vh;max-width:100%;border-radius:8px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.lbx-cap{color:#e2eaf4;text-align:center;font-size:15px}
+.lbx-x{position:fixed;top:18px;right:20px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:24px;cursor:pointer;display:grid;place-items:center}
+
+/* Mobile-First Enhancements & Touch Ergonomics */
+body{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+@media(min-width:601px){body{padding-bottom:0}footer .bt{padding-right:84px}}
+.mbar{padding-bottom:env(safe-area-inset-bottom,0px);backdrop-filter:blur(10px)}
+.mbar a{min-height:58px;font-size:15px;letter-spacing:.01em}
+.ptabs,.filt{scrollbar-width:none;-ms-overflow-style:none}
+.ptabs::-webkit-scrollbar,.filt::-webkit-scrollbar{display:none}
+@media(max-width:640px){
+ .band{padding:48px 0}
+ .hero{min-height:auto}
+ .hero .wrap{padding:34px 18px 44px;gap:24px}
+ .hero h1{font-size:38px;line-height:1.05}
+ .hero p.sub{font-size:16px;margin:14px 0 22px}
+ .hero-badges{gap:10px 16px;margin-top:22px;padding-top:18px;font-size:12.5px}
+ .ptabs,.filt{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-inline:-20px;padding-inline:20px}
+ .ptabs button,.filt button{flex:0 0 auto;white-space:nowrap}
+ .rail figure,.rail figure.wide{flex:0 0 84vw}
+ .rail img,.rail video{height:230px}
+ .est-box{padding:20px 16px;gap:20px}
+ .est-out{padding:20px 18px}
+ .seg{grid-template-columns:1fr}
+ input[type=range].rng{height:10px}
+ .card{padding:22px 20px}
+ .faq-list details{padding:15px 16px}
+ .cl li{padding:14px}
+ form.fm{padding:24px 18px}
+}
+
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Dhanesh Pakhi Service Private Limited (DPS)","telephone":"+91-94352-23338","email":"dpsconstructions@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Shop No. 2, J.B. Complex, Moranhat, NHK Road, Opp. Yamaha Zone","addressLocality":"Moranhat, Charaideo","addressRegion":"Assam","postalCode":"785670","addressCountry":"IN"},"areaServed":["Moran","Dibrugarh","Sivasagar","Charaideo","Khonsa","Longding","Likabali"]}
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+ <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+ <symbol id="i-hotel" viewBox="0 0 24 24"><path d="M4 21V5l8-2v18"/><path d="M12 9h8v12"/><path d="M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2M2 21h20"/></symbol>
+ <symbol id="i-plan" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 10h8v11M11 14h10M15 3v7"/></symbol>
+ <symbol id="i-beam" viewBox="0 0 24 24"><path d="M4 6h16M4 18h16M7 6v12M17 6v12M7 12h10"/></symbol>
+ <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h1M12 12h1M15.5 12h.5M8 16h1M12 16h1M15.5 16h.5"/></symbol>
+ <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></symbol>
+ <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></symbol>
+ <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l2 2M15 8l2 2"/></symbol>
+ <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21 19"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+ <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 16V6h10v10M13 9h4l4 4v3h-8"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9c0 3 2.5 6 6 6l1-1.5-2-1-1 .8c-1-.4-1.9-1.3-2.3-2.3l.8-1-1-2z"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+ <symbol id="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#071426"/><rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="rgba(242,166,84,.35)" stroke-width="1.2"/><path d="M14 16h14c10 0 17 6.5 17 16s-7 16-17 16H14z" fill="#f8f6f2"/><path d="M21 23v18h7c5.5 0 9.5-3.8 9.5-9s-4-9-9.5-9z" fill="#071426"/><path d="M35 16h8c6.5 0 10.5 4 10.5 9.5S49.5 35 43 35h-2v13h-6z" fill="#d9822b"/><path d="M41 22.5v6.5h2c2.2 0 3.5-1.3 3.5-3.25s-1.3-3.25-3.5-3.25z" fill="#071426"/></symbol>
+</svg>
+
+<div class="top"><div class="wrap">
+ <div class="l"><a href="tel:+919435223338"><svg class="i"><use href="#i-phone"/></svg>+91 94352 23338</a><a href="mailto:dpsconstructions@gmail.com"><svg class="i"><use href="#i-mail"/></svg>dpsconstructions@gmail.com</a></div>
+ <span class="gst">GSTIN 18AAHCD3024B1Z7 · CIN U51494AS2019PTC019303</span>
+</div></div>
+
+<header class="hd" id="hd"><div class="wrap">
+ <a class="brand" href="#home" aria-label="DPS Pvt. Ltd. home"><svg viewBox="0 0 64 64"><use href="#logo"/></svg><span><b>DPS Pvt. Ltd.</b><small>Dhanesh Pakhi Service Private Limited</small></span></a>
+ <nav class="mn" id="mn"><a href="#about">About</a><a href="#projects">Projects</a><a href="#services">Services</a><a href="#estimator">Cost Estimator</a><a href="#areas">Areas</a><a href="#contact">Contact</a></nav>
+ <a class="btn btn-gold cta" href="#estimator">Estimate Cost</a>
+ <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mn"><span></span></button>
+</div></header>
+
+<section class="hero" id="home">
+ <div class="bg" aria-hidden="true"><img src="assets/hero-day.jpg" alt="" fetchpriority="high"><img class="ev" src="assets/hero-evening.jpg" alt=""></div>
+ <div class="wrap">
+  <div class="rv">
+   <div class="as">ধনেশপাখী প্ৰাইভেট লিমিটেড · Assam &amp; Arunachal</div>
+   <h1>Homes &amp; landmarks built for the <em>Northeast.</em></h1>
+   <p class="sub">From heritage-inspired Assam-type homes to Seismic Zone V RCC residences, hotels, and hillside resorts — planned, costed, and constructed by one accountable engineering team.</p>
+   <div class="acts">
+    <a class="btn btn-gold" href="#estimator">Calculate Project Cost <svg class="i"><use href="#i-arrow"/></svg></a>
+    <a class="btn btn-ghost" href="tel:+919435223338"><svg class="i"><use href="#i-phone"/></svg>Call 94352 23338</a>
+   </div>
+   <div class="hero-badges">
+    <span><svg class="i"><use href="#i-shield"/></svg>MCA &amp; GST Registered (Est. 2019)</span>
+    <span><svg class="i"><use href="#i-bolt"/></svg>₹0 Engineering Advice</span>
+    <span><svg class="i"><use href="#i-compass"/></svg>Vaastu &amp; Zone V Compliant</span>
+   </div>
+  </div>
+  <a class="now rv" href="#projects">
+   <div class="th"><img src="assets/assam-type-after.jpg" alt="Modern-traditional Assam-type house built in Upper Assam"><span>Before &amp; After</span></div>
+   <div class="tx"><b>Assam-Type, RCC &amp; Hillside Sites</b><small>Drag to compare real sites vs. finished homes <svg class="i"><use href="#i-arrow"/></svg></small></div>
+  </a>
+ </div>
+</section>
+
+<div class="stats"><div class="wrap">
+ <div class="stat"><b>2019</b><span>MCA-registered private limited company</span></div>
+ <div class="stat"><b>₹0</b><span>Civil, interior &amp; electrical engineering advice</span></div>
+ <div class="stat"><b>7 Towns</b><span>Across Upper Assam &amp; Eastern Arunachal</span></div>
+ <div class="stat"><b>5% Off</b><span>Launch discount on first 100 bookings</span></div>
+</div></div>
+
+<div class="mstrip" aria-label="Live and completed project highlights">
+ <div class="mtrack" id="mtrack">
+  <div class="mcard" data-cap="Assam-Type Residence — Upper Assam"><img src="assets/assam-type-after.jpg" alt="Finished Assam-type house"><span>Assam-Type Residence</span></div>
+  <div class="mcard" data-cap="2-Storey RCC Residence — Assam"><img src="assets/rcc-after.jpg" alt="Finished modern RCC residence"><span>Modern 2-Storey RCC Home</span></div>
+  <div class="mcard" data-cap="Hillside Bar & Restaurant — Design Visual"><img src="assets/hill-day.jpg" alt="Hillside bar and restaurant visual"><span>Hillside Bar &amp; Resort</span></div>
+  <div class="mcard" data-cap="Commercial Hall — Exterior Finishing"><img src="assets/hall-1.jpg" alt="Large hall exterior painting"><span>Commercial Hall</span></div>
+  <div class="mcard" data-cap="Roof Slab Casting — Kotoha Gaon, Assam"><img src="assets/site-2.jpg" alt="RCC roof slab casting" loading="lazy"><span>RCC Slab Casting</span></div>
+  <div class="mcard" data-cap="Assam-Type Site — Plinth & Truss Stage"><img src="assets/assam-type-before.jpg" alt="Assam-type house under construction" loading="lazy"><span>Assam-Type Framing</span></div>
+  <div class="mcard" data-cap="2-Storey RCC Site — Frame & Masonry"><img src="assets/rcc-before.jpg" alt="RCC house under construction" loading="lazy"><span>RCC Frame &amp; Masonry</span></div>
+  <div class="mcard" data-cap="Open Hall Interior — False Ceiling & Flooring"><img src="assets/hall-2.jpg" alt="Open hall interior" loading="lazy"><span>Hall Interior Finishing</span></div>
+ </div>
+</div>
+
+<section class="band about" id="about"><div class="wrap">
+ <div class="fig1 rv">
+  <img src="assets/founder-studio.jpg" alt="DPS Pvt. Ltd. founder at the architectural and engineering studio in Moranhat, Assam" loading="lazy">
+  <div class="tag"><b>Est. 2019</b><span>Moranhat, Charaideo · Assam</span></div>
+ </div>
+ <div class="rv">
+  <div class="kicker">About DPS</div>
+  <h2>One accountable team from first sketch to handover.</h2>
+  <p class="lead">Dhanesh Pakhi Service Private Limited (DPS) is an active, registered construction and engineering company headquartered in Moranhat, Assam. We unify architectural planning, structural engineering, upfront cost estimation, and on-site execution under a single roof.</p>
+  <p>Whether you are building a classic Assam-type home with a wide verandah, a multi-storey RCC residence, or a hillside bar and resort in Arunachal, every project receives Vaastu-checked layouts and free engineering consultation before a single bag of cement is ordered.</p>
+  <ul class="ticks">
+   <li><svg class="i"><use href="#i-check"/></svg>MCA-registered Pvt. Ltd.</li>
+   <li><svg class="i"><use href="#i-check"/></svg>GST-compliant billing</li>
+   <li><svg class="i"><use href="#i-check"/></svg>Written estimate up front</li>
+   <li><svg class="i"><use href="#i-check"/></svg>Vaastu Shastra included</li>
+  </ul>
+  <div class="name-note"><strong>Dhanesh Pakhi (<span lang="as" style="font-family:'Noto Sans Bengali',sans-serif">ধনেশপাখী</span>)</strong> is the Assamese name for the Great Hornbill — the iconic bird of our eastern hills and forests, and the standard of strength behind our work.</div>
+ </div>
+ <div class="dirs rv" style="grid-column:1/-1">
+  <div class="dirs-hd">
+   <h3>Board of Directors</h3>
+   <span>MCA-registered leadership · Dhanesh Pakhi Service Pvt. Ltd.</span>
+  </div>
+  <div class="dirs-grid">
+   <div class="dcard"><div class="dmon">JC</div><div><b>Jayanta Chutia</b><small>Director · DPS Pvt. Ltd.</small></div></div>
+   <div class="dcard"><div class="dmon">PW</div><div><b>Panjing Wangnaw</b><small>Director · DPS Pvt. Ltd.</small></div></div>
+   <div class="dcard"><div class="dmon">KS</div><div><b>Kalyan Saikia</b><small>Director · DPS Pvt. Ltd.</small></div></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band prj" id="projects"><div class="wrap">
+ <div class="hdr">
+  <div>
+   <div class="kicker">Site to Finish</div>
+   <h2>Real sites, authentic Northeast homes.</h2>
+   <p class="lead" style="margin-top:14px">Switch between our flagship residential and hospitality builds and drag the slider to compare active construction against the finished structure.</p>
+  </div>
+ </div>
+
+ <div class="ptabs" id="ptabs" role="group" aria-label="Select project transformation">
+  <button type="button" aria-pressed="true" data-p="assam">Assam-Type Residence</button>
+  <button type="button" aria-pressed="false" data-p="rcc">2-Storey RCC Home</button>
+  <button type="button" aria-pressed="false" data-p="hill">Hillside Bar &amp; Resort</button>
+ </div>
+
+ <div class="spot rv">
+  <div class="cmp" id="cmp">
+   <img id="after" src="assets/assam-type-after.jpg" alt="Finished Assam-type house with wide verandah and pitched roof">
+   <img class="bf" id="before" src="assets/assam-type-before.jpg" alt="Assam-type house under construction on raised plinth">
+   <span class="lb l1" id="bl">Under construction</span><span class="lb l2" id="al">Finished residence</span>
+   <span class="ln"></span>
+   <input type="range" min="0" max="100" value="50" id="cmpR" aria-label="Drag to compare construction photo with finished view">
+   <span class="kn"><svg class="i" viewBox="0 0 24 24"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></span>
+  </div>
+  <div class="sinfo">
+   <div class="tx">
+    <span class="live" style="position:static" id="pBadge">Residential · Assam-Type</span>
+    <h3 id="pTitle">Modern-Traditional Assam-Type Home</h3>
+    <p id="pDesc">Built on a moisture-resistant raised plinth with brick masonry, steel-reinforced pitched roof trusses, deep monsoon eaves, and a wide teakwood-trimmed front verandah suited for Upper Assam’s climate.</p>
+    <div class="specs" id="pSpecs"><span>Raised Plinth &amp; Tie-Beam</span><span>Deep Monsoon Overhang</span><span>Thermal Roof Insulation</span></div>
+   </div>
+   <div class="ct2">
+    <div class="tog" id="dayTog" role="group" aria-label="Design view" hidden>
+     <button type="button" aria-pressed="true" data-v="day">Day view</button>
+     <button type="button" aria-pressed="false" data-v="evening">Evening view</button>
+    </div>
+    <small id="pNote">Drag the handle left or right to inspect structural framing vs. finished elevation.</small>
+    <a class="btn btn-outline" href="#estimator" style="justify-self:start">Estimate Similar Build</a>
+   </div>
+  </div>
+ </div>
+
+ <div class="rhd">
+  <div>
+   <h3>From our active &amp; completed sites</h3>
+   <div class="filt" id="filt" role="group" aria-label="Filter projects">
+    <button type="button" aria-pressed="true" data-f="all">All</button>
+    <button type="button" aria-pressed="false" data-f="homes">Assam-Type &amp; RCC Homes</button>
+    <button type="button" aria-pressed="false" data-f="hall">Commercial Hall</button>
+    <button type="button" aria-pressed="false" data-f="rcc">RCC Frame &amp; Slab</button>
+   </div>
+  </div>
+  <div class="navb"><button class="pv" id="pv" aria-label="Previous photo"><svg class="i"><use href="#i-arrow"/></svg></button><button id="nx" aria-label="Next photo"><svg class="i"><use href="#i-arrow"/></svg></button></div>
+ </div>
+
+ <div class="rail" id="rail" tabindex="0" aria-label="Project gallery">
+  <figure data-c="homes" class="wide"><img src="assets/assam-type-after.jpg" alt="Finished Assam-type house with wide verandah and betel nut palms" loading="lazy"><span class="zoom-pill">Click to enlarge</span><figcaption><b>Assam-Type Residence — Finished</b><span>Raised plinth, teakwood verandah, pitched monsoon roof</span></figcaption></figure>
+  <figure data-c="homes" class="wide"><img src="assets/rcc-after.jpg" alt="Finished two-storey modern RCC residence in Assam" loading="lazy"><span class="zoom-pill">Click to enlarge</span><figcaption><b>Modern 2-Storey RCC Home — Finished</b><span>Wood-slat facade, glass balconies, covered carport</span></figcaption></figure>
+  <figure data-c="homes" class="wide"><img src="assets/assam-type-before.jpg" alt="Assam-type house roof truss and brickwork under construction" loading="lazy"><span class="zoom-pill">Click to enlarge</span><figcaption><b>Assam-Type Site — Plinth &amp; Truss Stage</b><span>Brick masonry, tie-beams &amp; steel roof framing</span></figcaption></figure>
+  <figure data-c="homes" class="wide"><img src="assets/rcc-before.jpg" alt="Two-storey RCC structure under construction with bamboo scaffolding" loading="lazy"><span class="zoom-pill">Click to enlarge</span><figcaption><b>2-Storey RCC Site — Frame &amp; Masonry</b><span>Columns, slabs, brick infill &amp; site mixer</span></figcaption></figure>
+  <figure data-c="hall"><img src="assets/hall-1.jpg" alt="Painters finishing the front gable of a large hall" loading="lazy"><span class="live">Ongoing</span><span class="zoom-pill">Enlarge</span><figcaption><b>Large Hall — Exterior Painting</b><span>Arched verandah, fluted columns, gable facade</span></figcaption></figure>
+  <figure data-c="hall"><img src="assets/hall-2.jpg" alt="Wide open hall interior with false ceiling and polished floor" loading="lazy"><span class="zoom-pill">Enlarge</span><figcaption><b>Open Hall Interior</b><span>Grid false ceiling, polished flooring, steel railings</span></figcaption></figure>
+  <figure data-c="hall"><img src="assets/hall-3.jpg" alt="Workers finishing columns inside the hall" loading="lazy"><span class="zoom-pill">Enlarge</span><figcaption><b>Column &amp; Ceiling Finishing</b><span>Fluted columns, electrical points ready</span></figcaption></figure>
+  <figure data-c="hall"><img src="assets/hall-4.jpg" alt="Workers putty-finishing an interior wall" loading="lazy"><span class="zoom-pill">Enlarge</span><figcaption><b>Interior Wall Finishing</b><span>Putty, primer and concealed wiring</span></figcaption></figure>
+  <figure data-c="rcc" class="wide" data-video="assets/site-video.mp4"><video src="assets/site-video.mp4" poster="assets/video-poster.jpg" muted loop playsinline controls preload="none"></video><span class="live">Site Video</span></figure>
+  <figure data-c="rcc" class="wide"><img src="assets/site-2.jpg" alt="Workers casting the RCC roof slab over steel reinforcement" loading="lazy"><span class="live">Ongoing</span><span class="zoom-pill">Enlarge</span><figcaption><b>Roof Slab Casting — Kotoha Gaon, Assam</b><span>Reinforced steel mesh &amp; continuous pour</span></figcaption></figure>
+  <figure data-c="rcc" class="wide"><img src="assets/site-1.jpg" alt="Building frame supported by props during slab work" loading="lazy"><span class="zoom-pill">Enlarge</span><figcaption><b>Structural Frame &amp; Shuttering</b><span>Columns, beams and full slab centering</span></figcaption></figure>
+  <figure data-c="rcc" class="wide"><img src="assets/site-4.jpg" alt="Excavator, cement stock, concrete mixer and material hoist at the site" loading="lazy"><span class="zoom-pill">Enlarge</span><figcaption><b>Mechanised Site Operations</b><span>Excavator, mixer and material hoist</span></figcaption></figure>
+  <figure data-c="rcc" class="wide"><img src="assets/site-3.jpg" alt="Long single-storey RCC structure under construction" loading="lazy"><span class="zoom-pill">Enlarge</span><figcaption><b>Large-Span Structure — Kotoha Gaon</b><span>Commercial RCC framing</span></figcaption></figure>
+ </div>
+</div></section>
+
+<section class="band svc" id="services"><div class="wrap">
+ <div class="hdr">
+  <div><div class="kicker">What We Do</div><h2>Complete services under one roof</h2></div>
+  <p class="lead">Whether you are building an Assam-type family home, a modern duplex, or a hill resort, we handle design, structure, cost, and labour without contractor handoffs.</p>
+ </div>
+ <div class="grid3" id="svcGrid"></div>
+</div></section>
+
+<section class="band why" id="standards"><div class="wrap">
+ <div class="side rv">
+  <div class="kicker">Northeast Engineering Standards</div>
+  <h2>Built for Zone V, monsoon rain &amp; honest budgets.</h2>
+  <p class="lead" style="margin-top:16px">Construction in Upper Assam and Arunachal Pradesh demands more than generic city templates. We engineer for high seismic activity, heavy rainfall, and soil conditions from day one.</p>
+  <figure><img src="assets/render.jpg" alt="Concept render of a modern two-storey house with blueprint sketch" loading="lazy"><figcaption>Architectural blueprint to finished elevation — planned before a single rupee is spent.</figcaption></figure>
+ </div>
+ <div class="wl" id="whyList"></div>
+</div></section>
+
+<section class="band est" id="estimator"><div class="wrap">
+ <div class="kicker" style="color:var(--gold-lt)">Instant Planning Tool</div>
+ <h2>Transparent Construction Cost Estimator</h2>
+ <p class="lead">Get an indicative budget range for your Assam-type home, RCC residence, or commercial building — including our 5% launch discount.</p>
+ <div class="est-box rv">
+  <div class="est-ctrl">
+   <div class="est-grp">
+    <label class="gl">1. Structure Type</label>
+    <div class="seg" id="eType" role="group" aria-label="Structure type">
+     <button type="button" aria-pressed="true" data-rate="1450" data-name="Assam-Type Home">Assam-Type Home</button>
+     <button type="button" aria-pressed="false" data-rate="1800" data-name="Modern RCC Home">Modern RCC Home</button>
+     <button type="button" aria-pressed="false" data-rate="2100" data-name="Commercial / Resort">Commercial / Resort</button>
+    </div>
+   </div>
+   <div class="est-grp">
+    <label class="gl">2. Finishing Specification</label>
+    <div class="seg" id="eTier" role="group" aria-label="Finishing specification">
+     <button type="button" aria-pressed="false" data-mult="0.90" data-tname="Essential">Essential</button>
+     <button type="button" aria-pressed="true" data-mult="1.00" data-tname="Premium">Premium</button>
+     <button type="button" aria-pressed="false" data-mult="1.22" data-tname="Luxury">Luxury</button>
+    </div>
+   </div>
+   <div class="est-grp">
+    <div class="area-row"><label class="gl" for="eArea" style="margin:0">3. Built-Up Area</label><b id="eAreaVal">1,400 sq. ft.</b></div>
+    <input class="rng" type="range" id="eArea" min="600" max="5000" step="50" value="1400">
+   </div>
+  </div>
+  <div class="est-out">
+   <span class="tag5">Includes 5% First-100 Booking Discount</span>
+   <div class="price" id="eRange">₹22.8L – ₹25.2L</div>
+   <div class="save" id="eSave">You save approx. ₹1.26 Lakhs with the 5% launch offer</div>
+   <ul>
+    <li><span>Structure</span><b id="eSumType">Assam-Type Home (Premium)</b></li>
+    <li><span>Engineering &amp; Vaastu Advice</span><b>₹0 (Included Free)</b></li>
+    <li><span>Indicative Timeline</span><b id="eTime">5 – 7 Months</b></li>
+   </ul>
+   <button class="btn btn-gold" type="button" id="eSend" style="width:100%;margin-top:6px"><svg class="i"><use href="#i-wa"/></svg>Lock This Estimate on WhatsApp</button>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="process"><div class="wrap">
+ <div class="kicker">How We Work</div>
+ <h2>From first call to key handover</h2>
+ <p class="lead" style="margin-top:14px">Five transparent stages so you always know what is being built and what it costs.</p>
+ <ol class="steps" id="steps"></ol>
+</div></section>
+
+<section class="band areas" id="areas"><div class="wrap">
+ <div class="rv">
+  <div class="kicker">Where We Work</div>
+  <h2>Serving Upper Assam &amp; Eastern Arunachal</h2>
+  <div class="st"><h3><svg class="i"><use href="#i-pin"/></svg>Assam</h3><div class="chips"><span>Moran</span><span>Dibrugarh</span><span>Sivasagar</span><span>Charaideo</span></div></div>
+  <div class="st"><h3><svg class="i"><use href="#i-pin"/></svg>Arunachal Pradesh</h3><div class="chips"><span>Khonsa</span><span>Longding</span><span>Likabali</span></div></div>
+ </div>
+ <div class="offer rv">
+  <div class="kicker" style="color:#140b00">Limited Launch Offer</div>
+  <h2>5% off on our first 100 bookings</h2>
+  <p>Book your residential, commercial, or resort project with DPS and lock in a flat 5% discount. Civil, interior &amp; electrical engineering advice stays 100% free.</p>
+  <a class="btn btn-navy" href="#contact">Claim Your Consultation <svg class="i"><use href="#i-arrow"/></svg></a>
+ </div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap">
+ <div class="kicker">Common Questions</div>
+ <h2>Clear answers before you break ground</h2>
+ <div class="faq-list">
+  <details open><summary>Is the civil, interior, and electrical engineering advice really free?</summary><p>Yes. Before you commit to construction, our engineers review your plot, discuss layout options, and guide you on structural, electrical, and interior planning at ₹0 cost.</p></details>
+  <details><summary>Do you build both traditional Assam-type houses and multi-storey RCC homes?</summary><p>Yes. We design and construct raised-plinth Assam-type homes (with steel/timber trusses and deep monsoon eaves) as well as full RCC framed residential and commercial buildings.</p></details>
+  <details><summary>Do your engineers visit sites in Arunachal Pradesh like Khonsa, Longding, and Likabali?</summary><p>Yes. Our team regularly travels across Upper Assam (Moran, Dibrugarh, Sivasagar, Charaideo) and eastern Arunachal Pradesh for plot measurements, soil/slope checks, and site supervision.</p></details>
+  <details><summary>How are payments structured during construction?</summary><p>We provide a written cost estimate before work starts and follow transparent stage-wise milestones (plinth, slab, brickwork, finishing) with GST-compliant billing.</p></details>
+ </div>
+</div></section>
+
+<section class="band ct" id="contact"><div class="wrap">
+ <div class="rv">
+  <div class="kicker">Contact Us</div>
+  <h2>Tell us about your plot. We’ll handle the rest.</h2>
+  <p class="lead" style="margin-top:16px">Call, WhatsApp, or visit our registered office in Moranhat. Site visits available across Upper Assam and Arunachal Pradesh.</p>
+  <ul class="cl">
+   <li><span class="ic"><svg class="i"><use href="#i-phone"/></svg></span><span><small>Phone / WhatsApp</small><a href="tel:+919435223338">+91 94352 23338</a></span></li>
+   <li><span class="ic"><svg class="i"><use href="#i-mail"/></svg></span><span><small>Email</small><a href="mailto:dpsconstructions@gmail.com">dpsconstructions@gmail.com</a></span></li>
+   <li><span class="ic"><svg class="i"><use href="#i-pin"/></svg></span><span><small>Registered Office</small><b>Shop No. 2, J.B. Complex, Moranhat, NHK Road, Opp. Yamaha Zone, Charaideo / Dibrugarh, Assam – 785670</b><br><a href="https://www.google.com/maps/search/?api=1&query=J+B+Complex+NHK+Road+Moranhat+Assam+785670" target="_blank" rel="noopener" style="font-size:14px;color:var(--gold2)">Open in Google Maps →</a></span></li>
+  </ul>
+ </div>
+ <form class="fm rv" id="fm" novalidate>
+  <h3>Request a Free Estimate</h3>
+  <p class="s">Send your plot details — our engineering team will reply on WhatsApp.</p>
+  <div class="f"><label for="fn">Your name *</label><input id="fn" name="name" required autocomplete="name" placeholder="Full name"></div>
+  <div class="f"><label for="fp">Phone / WhatsApp *</label><input id="fp" name="phone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile"></div>
+  <div class="f"><label for="fs">Service</label><select id="fs" name="service"></select></div>
+  <div class="f"><label for="fl">Site location</label><input id="fl" name="loc" placeholder="Town / village"></div>
+  <div class="f w"><label for="fmsg">Project details</label><textarea id="fmsg" name="msg" placeholder="Assam-type or RCC, plot size, floors, timeline…"></textarea></div>
+  <button class="btn btn-gold" type="submit"><svg class="i"><use href="#i-wa"/></svg>Send Enquiry on WhatsApp</button>
+  <div class="ok" id="ok" role="status"></div>
+ </form>
+</div></section>
+
+<footer><div class="wrap">
+ <div class="g">
+  <div><div class="bd"><svg viewBox="0 0 64 64"><use href="#logo"/></svg><b>DPS Pvt. Ltd.</b></div>
+   <p style="margin:0 0 6px">Dhanesh Pakhi Service Private Limited</p><p class="as" style="margin:0 0 14px">ধনেশপাখী প্ৰাইভেট লিমিটেড</p>
+   <p class="mono" style="margin:0;font-size:12.5px">CIN U51494AS2019PTC019303<br>GSTIN 18AAHCD3024B1Z7</p></div>
+  <div><h4>Company</h4><ul><li><a href="#about">About us</a></li><li><a href="#projects">Projects</a></li><li><a href="#estimator">Cost estimator</a></li><li><a href="#contact">Contact</a></li></ul></div>
+  <div><h4>Services</h4><ul><li><a href="#services">Assam-type &amp; RCC homes</a></li><li><a href="#services">Hotels, bars &amp; resorts</a></li><li><a href="#services">Architectural planning</a></li><li><a href="#services">Vaastu Shastra</a></li></ul></div>
+  <div><h4>Reach Us</h4><ul><li><a href="tel:+919435223338">+91 94352 23338</a></li><li><a href="mailto:dpsconstructions@gmail.com">dpsconstructions@gmail.com</a></li><li>Moranhat, Charaideo, Assam 785670</li></ul></div>
+ </div>
+ <div class="bt"><span>© <span id="yr">2026</span> Dhanesh Pakhi Service Pvt. Ltd. All rights reserved.</span><span>Registered Office: Moranhat, Assam</span></div>
+</div></footer>
+
+<a class="fab" href="https://wa.me/919435223338" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="i"><use href="#i-wa"/></svg></a>
+<nav class="mbar" aria-label="Quick contact"><a href="tel:+919435223338"><svg class="i"><use href="#i-phone"/></svg>Call</a><a href="https://wa.me/919435223338" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>WhatsApp</a></nav>
+
+<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Image preview">
+ <button class="lbx-x" id="lbxClose" aria-label="Close preview">×</button>
+ <div class="lbx-in"><img class="lbx-media" id="lbxImg" src="" alt=""><div class="lbx-cap" id="lbxCap"></div></div>
+</div>
+
+<script>
+{
+const WA='919435223338';
+const services=[
+ ['i-house','Assam-type & RCC homes','Traditional-modern Assam-type houses and multi-storey RCC residences built for local climate.'],
+ ['i-hotel','Office, hotel, bar & resort','Commercial and hospitality spaces engineered for heavy footfall, guests and hillside terrain.'],
+ ['i-plan','Architectural planning','Custom floor plans, 3D elevations and site layouts drawn around your plot and budget.'],
+ ['i-beam','Civil & structural construction','Seismic Zone V compliant foundations, columns, beams and slabs cast with quality control.'],
+ ['i-calc','Construction cost estimate','Detailed itemised budget before work starts, so your finances stay predictable.'],
+ ['i-compass','Vaastu Shastra planning','Room placement, entrances and orientation aligned cleanly with Vaastu principles.'],
+ ['i-bolt','Zero-cost engineering advice','Civil, interior and electrical engineering guidance at ₹0 charge.',1],
+ ['i-key','Flat & land — buy / sale','Verified assistance for buying or selling residential plots and flats across our service towns.'],
+ ['i-team','Daily-wage labour supply','Experienced masons, bar-benders, helpers and site teams mobilised on demand.']
+];
+const svcFilters={'i-house':'homes','i-hotel':'hall','i-plan':'all','i-beam':'rcc'};
+document.getElementById('svcGrid').innerHTML=services.map(s=>{
+ const f=svcFilters[s[0]];
+ const link=f?`<button type="button" class="svc-go" data-go="${f}" style="margin-top:14px;background:none;border:0;padding:0;font:inherit;font-size:13.5px;font-weight:700;color:${s[3]?'var(--gold-lt)':'var(--gold2)'};cursor:pointer;display:inline-flex;align-items:center;gap:6px">View projects →</button>`:'';
+ return `<article class="card rv${s[3]?' hl':''}"><div class="ic"><svg class="i"><use href="#${s[0]}"/></svg></div><h3>${s[1]}</h3><p>${s[2]}</p>${link}</article>`;
+}).join('');
+document.querySelectorAll('.svc-go').forEach(b=>b.addEventListener('click',()=>{
+ const target=document.querySelector(`#filt button[data-f="${b.dataset.go}"]`);
+ if(target)target.click();
+ document.getElementById('rail').scrollIntoView({behavior:'smooth',block:'center'});
+}));
+const mtrack=document.getElementById('mtrack');
+if(mtrack){
+ mtrack.innerHTML+=mtrack.innerHTML;
+ mtrack.querySelectorAll('.mcard').forEach(c=>c.addEventListener('click',()=>{
+  const img=c.querySelector('img');
+  lbxImg.src=img.src;lbxImg.alt=img.alt;lbxCap.textContent=c.dataset.cap||'';lbx.classList.add('open');
+ }));
+}
+document.getElementById('fs').innerHTML=services.map(s=>`<option>${s[1]}</option>`).join('')+'<option>Other</option>';
+
+const why=[
+ ['i-shield','Seismic Zone V & MCA Registered','Active Pvt. Ltd. company (CIN U51494AS2019PTC019303) building with ductile reinforcement suited for Northeast India.'],
+ ['i-bolt','Free Engineering Guidance','Civil, interior and electrical engineering advice at zero cost — before and throughout construction.'],
+ ['i-calc','Estimate First, Build Second','Written cost clarity before excavation begins, plus transparent milestone billing.'],
+ ['i-truck','Mechanised Site Execution','Excavators, concrete mixers and material hoists for faster, denser RCC pours.'],
+ ['i-team','In-House Design & Workforce','Architects, engineers and skilled masons under one roof — zero finger-pointing.'],
+ ['i-pin','Deep Local Reach','Headquartered in Moranhat with active teams across Upper Assam and Eastern Arunachal.']
+];
+document.getElementById('whyList').innerHTML=why.map(w=>`<div class="wi rv"><div class="ic"><svg class="i"><use href="#${w[0]}"/></svg></div><div><h3>${w[1]}</h3><p>${w[2]}</p></div></div>`).join('');
+
+const steps=[
+ ['i-phone','Free Consultation','Call or WhatsApp us with your plot location, requirement and target budget.'],
+ ['i-plan','Site Visit & Survey','Our engineers visit your plot, take measurements and check drainage and slope.'],
+ ['i-compass','Plan, Vaastu & Estimate','Approve your 2D/3D layout, Vaastu alignment and written cost estimate.'],
+ ['i-beam','Engineered Build','Foundation to roof slab and finishing, executed by our supervised site team.'],
+ ['i-key','Quality Check & Handover','Final electrical, plumbing and finishing inspection before handing over your keys.']
+];
+document.getElementById('steps').innerHTML=steps.map(s=>`<li class="rv"><span class="dot"><svg class="i"><use href="#${s[0]}"/></svg></span><div><h3>${s[1]}</h3><p>${s[2]}</p></div></li>`).join('');
+
+/* Nav & Scroll */
+const hd=document.getElementById('hd'),bg=document.getElementById('burger');
+bg.addEventListener('click',()=>{const o=hd.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+document.querySelectorAll('#mn a').forEach(a=>a.addEventListener('click',()=>{hd.classList.remove('open');bg.setAttribute('aria-expanded','false')}));
+const onScroll=()=>hd.classList.toggle('sh',scrollY>10);addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* Project Transformation Switcher */
+const projects={
+ assam:{
+  before:'assets/assam-type-before.jpg',after:'assets/assam-type-after.jpg',
+  bl:'Under construction',al:'Finished residence',
+  badge:'Residential · Assam-Type',title:'Modern-Traditional Assam-Type Home',
+  desc:'Built on a moisture-resistant raised plinth with brick masonry, steel-reinforced pitched roof trusses, deep monsoon eaves, and a wide teakwood-trimmed front verandah suited for Upper Assam’s climate.',
+  specs:['Raised Plinth & Tie-Beam','Deep Monsoon Overhang','Teakwood Verandah'],
+  note:'Drag the handle left or right to compare site framing against the finished Assam-type home.',
+  hasDayToggle:false
+ },
+ rcc:{
+  before:'assets/rcc-before.jpg',after:'assets/rcc-after.jpg',
+  bl:'RCC frame & masonry',al:'Finished 2-storey home',
+  badge:'Residential · RCC',title:'Modern 2-Storey RCC Residence',
+  desc:'Seismic Zone V engineered RCC frame with brick infill, cantilevered monsoon chajjas, warm timber-slat cladding, toughened glass balcony railings, and a paved driveway with covered carport.',
+  specs:['Seismic Zone V RCC Frame','Glass & Timber Facade','Covered Carport'],
+  note:'Drag the handle left or right to compare active RCC construction against the completed elevation.',
+  hasDayToggle:false
+ },
+ hill:{
+  before:'assets/hill-site.jpg',after:'assets/hill-day.jpg',evening:'assets/hill-evening.jpg',
+  bl:'On site now',al:'Finished design · Day',
+  badge:'Ongoing · Hospitality',title:'Hillside Bar & Restaurant',
+  desc:'A single-storey RCC structure set into a forested hillside. The frame and roof slab are complete; finishing works come next — bamboo-weave panels, timber joinery, glazed bar front and paved outdoor court.',
+  specs:['Hillside RCC Structure','Bamboo & Timber Finish','Day / Evening Visuals'],
+  note:'Finished views are architectural design visualisations for the client.',
+  hasDayToggle:true
+ }
+};
+
+const cmp=document.getElementById('cmp'),cr=document.getElementById('cmpR');
+const afterImg=document.getElementById('after'),beforeImg=document.getElementById('before');
+const bl=document.getElementById('bl'),al=document.getElementById('al');
+const pBadge=document.getElementById('pBadge'),pTitle=document.getElementById('pTitle'),pDesc=document.getElementById('pDesc'),pSpecs=document.getElementById('pSpecs'),pNote=document.getElementById('pNote'),dayTog=document.getElementById('dayTog');
+cr.addEventListener('input',()=>cmp.style.setProperty('--p',cr.value+'%'));
+
+['assets/hill-evening.jpg','assets/rcc-after.jpg','assets/rcc-before.jpg'].forEach(src=>{const i=new Image();i.src=src});
+
+document.querySelectorAll('#ptabs button').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('#ptabs button').forEach(b=>b.setAttribute('aria-pressed',b===btn));
+ const p=projects[btn.dataset.p];
+ beforeImg.src=p.before;afterImg.src=p.after;
+ bl.textContent=p.bl;al.textContent=p.al;
+ pBadge.textContent=p.badge;pTitle.textContent=p.title;pDesc.textContent=p.desc;pNote.textContent=p.note;
+ pSpecs.innerHTML=p.specs.map(s=>`<span>${s}</span>`).join('');
+ dayTog.hidden=!p.hasDayToggle;
+ if(p.hasDayToggle){
+  dayTog.querySelectorAll('button').forEach((b,idx)=>b.setAttribute('aria-pressed',idx===0));
+ }
+ cr.value=50;cmp.style.setProperty('--p','50%');
+}));
+
+dayTog.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+ dayTog.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const ev=b.dataset.v==='evening';
+ afterImg.src=ev?projects.hill.evening:projects.hill.after;
+ al.textContent='Finished design · '+(ev?'Evening':'Day');
+}));
+
+/* Gallery Rail & Lightbox */
+const rail=document.getElementById('rail');
+const step=d=>rail.scrollBy({left:d*460,behavior:'smooth'});
+document.getElementById('pv').addEventListener('click',()=>step(-1));
+document.getElementById('nx').addEventListener('click',()=>step(1));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+document.querySelectorAll('#filt button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('#filt button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ rail.querySelectorAll('figure').forEach(f=>f.hidden=!(b.dataset.f==='all'||f.dataset.c===b.dataset.f));
+ rail.scrollTo({left:0});
+}));
+
+const lbx=document.getElementById('lbx'),lbxImg=document.getElementById('lbxImg'),lbxCap=document.getElementById('lbxCap');
+rail.querySelectorAll('figure').forEach(f=>{
+ const img=f.querySelector('img');
+ if(!img)return;
+ f.addEventListener('click',()=>{
+  lbxImg.src=img.src;lbxImg.alt=img.alt;
+  const b=f.querySelector('figcaption b'),s=f.querySelector('figcaption span');
+  lbxCap.textContent=(b?b.textContent:'')+(s?' — '+s.textContent:'');
+  lbx.classList.add('open');
+ });
+});
+const closeLbx=()=>lbx.classList.remove('open');
+document.getElementById('lbxClose').addEventListener('click',closeLbx);
+lbx.addEventListener('click',e=>{if(e.target===lbx)closeLbx()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeLbx()});
+
+/* Cost Estimator */
+let estRate=1450,estType='Assam-Type Home',estMult=1.0,estTier='Premium';
+const eArea=document.getElementById('eArea'),eAreaVal=document.getElementById('eAreaVal'),eRange=document.getElementById('eRange'),eSave=document.getElementById('eSave'),eSumType=document.getElementById('eSumType'),eTime=document.getElementById('eTime');
+const fmtL=n=>'₹'+(n/100000).toFixed(2)+'L';
+function calcEst(){
+ const sqft=+eArea.value;
+ eAreaVal.textContent=sqft.toLocaleString('en-IN')+' sq. ft.';
+ const gross=sqft*estRate*estMult;
+ const net=gross*0.95;
+ const low=net*0.94,high=net*1.06;
+ eRange.textContent=`${fmtL(low)} – ${fmtL(high)}`;
+ eSave.textContent=`You save approx. ${fmtL(gross*0.05)} with the 5% launch offer`;
+ eSumType.textContent=`${estType} (${estTier})`;
+ const mos=sqft<1200?'4 – 6 Months':sqft<2400?'6 – 9 Months':'9 – 14 Months';
+ eTime.textContent=mos;
+}
+document.querySelectorAll('#eType button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('#eType button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ estRate=+b.dataset.rate;estType=b.dataset.name;calcEst();
+}));
+document.querySelectorAll('#eTier button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('#eTier button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ estMult=+b.dataset.mult;estTier=b.dataset.tname;calcEst();
+}));
+eArea.addEventListener('input',calcEst);calcEst();
+
+document.getElementById('eSend').addEventListener('click',()=>{
+ const txt=`Hello DPS, I used your Cost Estimator:\nProject: ${estType} (${estTier})\nBuilt-up Area: ${eArea.value} sq. ft.\nIndicative Range (with 5% off): ${eRange.textContent}\nPlease share a site visit slot & detailed estimate.`;
+ const msgEl=document.getElementById('fmsg');
+ msgEl.value=`${estType} (${estTier}), approx. ${eArea.value} sq. ft. (Est. ${eRange.textContent})`;
+ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt),'_blank','noopener');
+});
+
+/* Reveal & Form */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const fm=document.getElementById('fm'),ok=document.getElementById('ok');
+fm.addEventListener('submit',e=>{
+ e.preventDefault();
+ const fn=fm.elements.name,fp=fm.elements.phone;
+ fn.classList.remove('err');fp.classList.remove('err');
+ const v=n=>fm.elements[n].value.trim();
+ if(!v('name')||!v('phone')){
+  if(!v('name'))fn.classList.add('err');
+  if(!v('phone'))fp.classList.add('err');
+  ok.style.display='block';ok.textContent='Please enter your name and 10-digit mobile number.';return;
+ }
+ const txt=`Hello DPS, I'd like a free estimate.\nName: ${v('name')}\nPhone: ${v('phone')}\nService: ${v('service')}\nLocation: ${v('loc')||'-'}\nDetails: ${v('msg')||'-'}`;
+ const url='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
+ ok.style.display='block';ok.textContent='';
+ const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='Open WhatsApp to send your enquiry →';
+ ok.append('Your enquiry is ready. ',a);
+ try{window.open(url,'_blank','noopener')}catch(err){}
+});
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
